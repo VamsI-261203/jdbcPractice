@@ -1,8 +1,8 @@
 Level 1: Basic JDBC
 1. Connect Java application to MySQL database.  								done
-2. Create an employee table using JDBC.         								doness
+2. Create an employee table using JDBC.         							doness
 3. Insert a single employee record using Statement.								done
-4. Insert multiple employee records.             								doness
+4. Insert multiple employee records.             							doness
 5. Retrieve all employee records.               								done
 6. Retrieve an employee using employee ID.      								done
 7. Display employee records using ResultSet.									done
@@ -12,7 +12,7 @@ Level 2: CRUD Operations
 10. Delete an employee using employee ID.           								done
 11. Search employees by name.                       								done
 12. Retrieve employees whose salary is greater than ₹30,000. 						 	done  
-13. Retrieve employees from a particular department.								doness
+13. Retrieve employees from a particular department.							doness
 14. Display employees in ascending order of salary.								done
 15. Display the employee with the highest salary.								done
 Level 3: JDBC + OOP + Collectionse

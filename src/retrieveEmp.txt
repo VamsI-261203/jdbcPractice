@@ -1,0 +1,65 @@
+//Retrieve all employees and store them in an ArrayList.  
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;							
+class Retrieve{
+	public static void main(String[] args){
+	try{
+		Class.forName("com.mysql.cj.jdbc.Driver");
+		Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/vamsi","root","Vamsi123@");
+		PreparedStatement ps=con.prepareStatement("select* from employee");
+		ResultSet rs=ps.executeQuery();
+		ArrayList<Employee> al=new ArrayList<>();
+		while(rs.next()){
+			Employee e=new Employee(rs.getInt("id"),rs.getString("name"),rs.getDouble("salary"),rs.getString("departments"));
+			al.add(e);
+		}
+		for(Employee e:al){
+			System.out.println(e.getId()+" "+e.getName()+" "+e.getSalary()+" "+e.getDepartments());
+			}
+	}
+	catch(SQLException | ClassNotFoundException e){
+		e.printStackTrace();
+		}
+	}
+static class Employee{
+	private int id;
+	private String name;
+	private String departments;
+	private double salary;
+	Employee(int id,String name,double salary,String departments){
+		this.id=id;
+		this.name=name;
+		this.salary=salary;
+		this.departments=departments;
+		}
+	public void setId(int id){
+		this.id=id;
+		}
+	public int getId(){
+		return id;
+		}
+	public void setName(String name){
+		this.name=name;
+		}
+	public String getName(){
+		return name;
+		}
+	public void setSalary(double salary){
+		this.salary=salary;
+		}
+	public double getSalary(){
+		return salary;
+		}
+	public void setDepartments(String departments){
+		this.departments=departments;
+		}
+	public String getDepartments(){
+		return departments;
+		}
+	}
+}
+			
